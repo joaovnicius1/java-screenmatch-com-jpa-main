@@ -38,7 +38,8 @@ public class Principal {
                     2 - Buscar episódios
                     3 - Listar séries buscadas
                     4 - Buscar série por título
-                    
+                    5 - Buscar série por ator
+                    6 - Top 5 séries
                     0 - Sair                                 
                     """;
 
@@ -58,6 +59,12 @@ public class Principal {
                     break;
                 case 4 :
                     buscarSeriePorTitulo();
+                    break;
+                case 5:
+                    buscarSeriePorAtor();
+                    break;
+                case 6:
+                    buscarTop5Series();
                     break;
                 case 0:
                     System.out.println("Saindo...");
@@ -149,5 +156,21 @@ public class Principal {
             System.out.println("Série não encontrada!");
         }
     }
+
+    private void buscarSeriePorAtor(){
+        System.out.printf("Escolha um ator:");
+        var nomeAtor = leitura.nextLine();
+        System.out.println("Escolha a partir de que valor(avaliação) você quer ver");
+        var avaliacao = leitura.nextDouble();
+        List<Serie> serieEencotradas = repositorio.findByAtoresContainingIgnoreCaseAndAvaliacaoGreaterThanEqual(nomeAtor, avaliacao);
+        System.out.println("Séries em que " + nomeAtor + " trabalhou:");
+        serieEencotradas.forEach(s -> System.out.println(s.getTitulo() + " avaliação: " + s.getAvaliacao()));
+    }
+
+    private void buscarTop5Series(){
+        List<Serie> serieTop = repositorio.findTop5ByOrderByAvaliacaoDesc();
+        serieTop.forEach(s -> System.out.println(s.getTitulo() + " avaliação: " + s.getAvaliacao()));
+    }
+
 
 }
