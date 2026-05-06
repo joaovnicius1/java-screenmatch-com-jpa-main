@@ -5,7 +5,7 @@ import com.theokanning.openai.service.OpenAiService;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
-@Service
+//@Service
 public class ConsultaChatGPT {
 
     @Value("${openai.api.key}")

@@ -1,6 +1,5 @@
 package br.com.joao.screenmatch.model;
 
-import br.com.joao.screenmatch.service.ConsultaChatGPT;
 import br.com.joao.screenmatch.service.traducao.ConsultaMyMemory;
 import jakarta.persistence.*;
 
@@ -10,28 +9,25 @@ import java.util.List;
 @Entity
 @Table(name = "series")
 public class Serie {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @Column(unique = true)
-
     private String titulo;
 
     private Integer totalTemporadas;
-
     private double avaliacao;
 
     @Enumerated(EnumType.STRING)
     private Categoria genero;
 
     private String atores;
-
     private String poster;
-
     private String sinopse;
 
-    @OneToMany(mappedBy = "serie")
+    @OneToMany(mappedBy = "serie", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     private List<Episodio> episodios = new ArrayList<>();
 
     public List<Episodio> getEpisodios() {
@@ -39,7 +35,11 @@ public class Serie {
     }
 
     public void setEpisodios(List<Episodio> episodios) {
-        this.episodios = episodios;
+        this.episodios.clear();
+        for (Episodio episodio : episodios) {
+            episodio.setSerie(this);
+            this.episodios.add(episodio);
+        }
     }
 
     public Serie() {}
@@ -68,9 +68,7 @@ public class Serie {
         }
 
         this.atores = dadosSerie.atores() != null ? dadosSerie.atores() : "";
-
         this.poster = dadosSerie.poster() != null ? dadosSerie.poster() : "";
-
         this.sinopse = ConsultaMyMemory.obterTraducao(dadosSerie.sinopse()).trim();
     }
 
@@ -104,13 +102,13 @@ public class Serie {
 
     @Override
     public String toString() {
-        return
-                "genero=" + genero +
-                        ", titulo='" + titulo + '\'' +
-                        ", totalTemporadas=" + totalTemporadas +
-                        ", avaliacao=" + avaliacao +
-                        ", atores='" + atores + '\'' +
-                        ", poster='" + poster + '\'' +
-                        ", sinopse='" + sinopse + '\'';
+        return "genero=" + genero +
+                ", titulo='" + titulo + '\'' +
+                ", totalTemporadas=" + totalTemporadas +
+                ", avaliacao=" + avaliacao +
+                ", atores='" + atores + '\'' +
+                ", poster='" + poster + '\'' +
+                ", sinopse='" + sinopse + '\'' +
+                ", episodios='" + episodios + '\'';
     }
 }

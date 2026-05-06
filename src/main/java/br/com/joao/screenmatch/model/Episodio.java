@@ -12,6 +12,7 @@ public class Episodio {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     private Integer temporada;
     private String titulo;
     private Integer numeroEpisodio;
@@ -19,10 +20,12 @@ public class Episodio {
     private LocalDate dataLancamento;
 
     @ManyToOne
+    @JoinColumn(name = "serie_id")
     private Serie serie;
 
-    public Episodio(Integer numeroTemporada, DadosEpisodio dadosEpisodio) {
+    public Episodio(){}
 
+    public Episodio(Integer numeroTemporada, DadosEpisodio dadosEpisodio) {
         this.temporada = numeroTemporada;
         this.titulo = dadosEpisodio.titulo();
         this.numeroEpisodio = dadosEpisodio.numero();
@@ -38,6 +41,10 @@ public class Episodio {
         } catch (DateTimeParseException ex) {
             this.dataLancamento = null;
         }
+    }
+
+    public void setSerie(Serie serie) {
+        this.serie = serie;
     }
 
     public Integer getTemporada() {
@@ -86,6 +93,6 @@ public class Episodio {
                 ", titulo='" + titulo + '\'' +
                 ", numeroEpisodio=" + numeroEpisodio +
                 ", avaliacao=" + avaliacao +
-                ", dataLancamento=" + dataLancamento ;
+                ", dataLancamento=" + dataLancamento;
     }
 }
