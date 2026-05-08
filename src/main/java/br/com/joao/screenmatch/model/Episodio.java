@@ -43,6 +43,10 @@ public class Episodio {
         }
     }
 
+    public Serie getSerie() {
+        return serie;
+    }
+
     public void setSerie(Serie serie) {
         this.serie = serie;
     }
