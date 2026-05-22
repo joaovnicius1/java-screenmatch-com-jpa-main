@@ -10,6 +10,10 @@ import java.util.List;
 @Table(name = "series")
 public class Serie {
 
+    public Long getId() {
+        return id;
+    }
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
